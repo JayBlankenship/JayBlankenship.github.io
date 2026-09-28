@@ -108,13 +108,16 @@
                         loadingMessage.remove();
                     }
 
+                    // Private repos rendered on this page. Must match the API allow list.
+                    const ALLOWED_PRIVATE_REPOS = new Set(['ocean']);
+
                     // Flatten all repos from all categories
                     const repos = [];
                     Object.values(data).forEach(arr => {
                         if (Array.isArray(arr)) {
                             arr.forEach(repo => {
-                                // Public projects with a homepage only. Never render private repos.
-                                if (repo.private) return;
+                                const name = (repo.name || '').toLowerCase();
+                                if (repo.private && !ALLOWED_PRIVATE_REPOS.has(name)) return;
                                 if (repo.homepage) repos.push(repo);
                             });
                         }
