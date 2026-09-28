@@ -113,7 +113,8 @@
                     Object.values(data).forEach(arr => {
                         if (Array.isArray(arr)) {
                             arr.forEach(repo => {
-                                // keep repos that have a homepage (used as iframe src)
+                                // Public projects with a homepage only. Never render private repos.
+                                if (repo.private) return;
                                 if (repo.homepage) repos.push(repo);
                             });
                         }
